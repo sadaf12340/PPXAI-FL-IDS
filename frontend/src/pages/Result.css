@@ -1,0 +1,218 @@
+/* src/pages/Result.css */
+.resultRoot {
+  min-height: 100vh;
+  padding: 32px 24px 140px;
+  color: #eaf0ff;
+}
+
+.resultCard {
+  max-width: 1150px;
+  margin: 0 auto;
+  border-radius: 22px;
+  padding: 28px;
+  background: rgba(10, 14, 24, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+}
+
+.resultTitle {
+  font-size: 40px;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.resultSub {
+  margin-top: 10px;
+  opacity: 0.85;
+}
+
+.grid4 {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 1050px) {
+  .grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.kpi {
+  border-radius: 18px;
+  padding: 16px 16px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.kpiLabel {
+  font-size: 12px;
+  opacity: 0.78;
+}
+
+.kpiValue {
+  margin-top: 8px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.sectionTitle {
+  margin-top: 26px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.row2 {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 1050px) {
+  .row2 { grid-template-columns: 1fr; }
+}
+
+.panel {
+  border-radius: 18px;
+  padding: 16px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.chartTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.chartTitle h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.badge {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(90,140,255,0.15);
+  border: 1px solid rgba(90,140,255,0.25);
+  opacity: 0.95;
+}
+
+.errBox {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 40, 40, 0.12);
+  border: 1px solid rgba(255, 40, 40, 0.25);
+}
+.noteBox {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  line-height: 1.6;
+  color: #dbe6ff;
+}
+.dpGrid{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.dpCard{
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+}
+
+.dpCard::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(140deg, rgba(255,146,196,0.07), transparent 48%, rgba(114,168,255,0.05));
+  pointer-events: none;
+}
+
+.dpCard span{
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.02px;
+  color: rgba(237,243,255,0.54);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.dpCard strong{
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-size: 24px;
+  font-weight: 900;
+  color: rgba(255,255,255,0.98);
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.highlightDp{
+  border-color: rgba(255,146,196,0.22);
+  background: linear-gradient(180deg, rgba(255,120,180,0.08), rgba(255,255,255,0.03));
+}
+
+.dpSummaryBox{
+  margin-top: 18px;
+  border-radius: 18px;
+  padding: 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.dpSummaryTable{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.dpSummaryRow{
+  display: grid;
+  grid-template-columns: 1.6fr 0.8fr 0.8fr 0.8fr;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: rgba(237,243,255,0.88);
+  font-size: 13px;
+  align-items: center;
+}
+
+@media (max-width: 1100px){
+  .dpGrid{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dpSummaryRow{
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px){
+  .dpGrid{
+    grid-template-columns: 1fr;
+  }
+}

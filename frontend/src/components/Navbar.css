@@ -1,0 +1,71 @@
+/* Wrapper positions navbar at bottom center */
+.bottomNavWrapper {
+  position: fixed;
+  bottom: 25px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* Main cylindrical panel */
+.bottomNav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 12px 16px;
+  border-radius: 999px;
+
+  background: rgba(30, 30, 35, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+  max-width: 95%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bottomNav::-webkit-scrollbar {
+  display: none;
+}
+
+/* Individual links */
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.8);
+
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+
+  transition: 0.2s ease;
+}
+
+.navItem:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+
+/* Active link glow */
+.navItem.active {
+  background: rgba(80, 140, 255, 0.25);
+  border: 1px solid rgba(80, 140, 255, 0.4);
+  color: white;
+  box-shadow: 0 0 12px rgba(80, 140, 255, 0.4);
+}
+
+/* Prevent page content from hiding under navbar */
+body {
+  padding-bottom: 110px;
+}

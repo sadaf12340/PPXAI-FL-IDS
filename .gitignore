@@ -1,0 +1,24 @@
+# Python
+backend/venv/
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+.env
+
+# Dataset
+backend/datasets/
+datasets/
+
+# Models
+backend/saved_models/
+saved_models/
+*.pt
+*.pth
+
+# Frontend
+frontend/node_modules/
+node_modules/
+frontend/build/
+build/
+dist/

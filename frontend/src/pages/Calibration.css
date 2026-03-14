@@ -1,0 +1,738 @@
+/* src/pages/Calibration.css */
+
+:root{
+  --cal-bg: #060b17;
+  --cal-panel: rgba(10, 15, 28, 0.72);
+  --cal-panel-2: rgba(255, 255, 255, 0.05);
+  --cal-stroke: rgba(255, 255, 255, 0.10);
+  --cal-stroke-strong: rgba(255, 255, 255, 0.16);
+  --cal-text: #edf3ff;
+  --cal-muted: rgba(237, 243, 255, 0.74);
+  --cal-muted-2: rgba(237, 243, 255, 0.54);
+  --cal-pink: #ff92c4;
+  --cal-pink-2: #ffc2df;
+  --cal-blue: #72a8ff;
+  --cal-cyan: #7ce6ff;
+  --cal-violet: #8b66ff;
+  --cal-shadow-lg: 0 28px 90px rgba(0, 0, 0, 0.42);
+  --cal-shadow-md: 0 18px 50px rgba(0, 0, 0, 0.30);
+  --cal-shadow-sm: 0 10px 26px rgba(0, 0, 0, 0.22);
+}
+
+*{
+  box-sizing: border-box;
+}
+
+.calRoot{
+  min-height: 100vh;
+  padding: 34px 24px 150px;
+  color: var(--cal-text);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(980px 540px at 10% 0%, rgba(255,146,196,0.12), transparent 62%),
+    radial-gradient(860px 500px at 100% 10%, rgba(114,168,255,0.14), transparent 58%),
+    radial-gradient(760px 420px at 50% 100%, rgba(124,230,255,0.08), transparent 60%),
+    linear-gradient(180deg, #050915 0%, #07101c 45%, #050915 100%);
+}
+
+.calRoot::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at center, rgba(0,0,0,0.86), transparent 92%);
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+.calRoot::after{
+  content: "";
+  position: absolute;
+  inset: -220px;
+  background:
+    conic-gradient(
+      from 180deg,
+      rgba(255,146,196,0.09),
+      rgba(114,168,255,0.08),
+      rgba(124,230,255,0.06),
+      rgba(139,102,255,0.08),
+      rgba(255,146,196,0.09)
+    );
+  filter: blur(92px);
+  opacity: 0.68;
+  pointer-events: none;
+  animation: calSpinGlow 18s linear infinite;
+}
+
+.calGlow{
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(90px);
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.calGlowA{
+  width: 320px;
+  height: 320px;
+  top: 110px;
+  left: -70px;
+  background: rgba(255, 120, 180, 0.34);
+}
+
+.calGlowB{
+  width: 340px;
+  height: 340px;
+  top: 360px;
+  right: -80px;
+  background: rgba(90, 140, 255, 0.34);
+}
+
+.calCard{
+  max-width: 1220px;
+  margin: 0 auto;
+  border-radius: 30px;
+  padding: 30px;
+  background:
+    linear-gradient(180deg, rgba(11,16,30,0.88), rgba(8,13,25,0.82));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+  backdrop-filter: blur(18px);
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.calCard::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(255,146,196,0.08), transparent 26%),
+    radial-gradient(circle at 100% 0%, rgba(114,168,255,0.10), transparent 22%),
+    radial-gradient(circle at 60% 100%, rgba(124,230,255,0.06), transparent 28%);
+  pointer-events: none;
+}
+
+.calHero{
+  display: grid;
+  grid-template-columns: 1.18fr 0.92fr;
+  gap: 24px;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+
+.calHeroLeft{
+  padding-top: 4px;
+}
+
+.calHero h1{
+  font-size: clamp(2.3rem, 4.6vw, 4rem);
+  margin: 16px 0 14px;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+  font-weight: 900;
+  max-width: 10ch;
+  color: rgba(255,255,255,0.98);
+}
+
+.calAccent{
+  background: linear-gradient(90deg, #ffb7d8 0%, #ffc8e4 30%, #9ad5ff 72%, #7ce6ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.calHero p{
+  max-width: 760px;
+  line-height: 1.8;
+  color: var(--cal-muted);
+  opacity: 1;
+  font-size: 15.5px;
+  margin: 0;
+}
+
+.calBadge{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,120,180,0.12), rgba(255,120,180,0.06));
+  border: 1px solid rgba(255,120,180,0.24);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.92);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+.calBadge::before{
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--cal-pink);
+  box-shadow:
+    0 0 0 6px rgba(255,146,196,0.10),
+    0 0 18px rgba(255,146,196,0.66);
+}
+
+.calMiniGrid{
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.calMiniCard,
+.metricCard,
+.panel,
+.signalPanel,
+.summaryCard,
+.kpiCard,
+.runBox{
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: var(--cal-shadow-sm);
+}
+
+.calMiniCard::before,
+.metricCard::before,
+.panel::before,
+.signalPanel::before,
+.summaryCard::before,
+.kpiCard::before,
+.runBox::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(140deg, rgba(255,146,196,0.07), transparent 48%, rgba(114,168,255,0.05));
+  pointer-events: none;
+}
+
+.calMiniCard::after,
+.metricCard::after,
+.panel::after,
+.summaryCard::after,
+.kpiCard::after,
+.runBox::after{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255,146,196,0.96), rgba(114,168,255,0.88));
+  opacity: 0.9;
+}
+
+.calMiniCard span,
+.summaryCard span,
+.kpiCard span{
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.02px;
+  color: var(--cal-muted-2);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.calMiniCard strong,
+.summaryCard strong,
+.kpiCard strong{
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-size: 16px;
+  color: rgba(255,255,255,0.96);
+  line-height: 1.4;
+}
+
+.signalPanel{
+  padding: 20px;
+  background: linear-gradient(180deg, rgba(14,20,40,0.82), rgba(11,16,31,0.74));
+}
+
+.signalHead,
+.chartTitle,
+.metricTop{
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.signalHead h3,
+.chartTitle h3,
+.metricTop h3{
+  margin: 0;
+  color: rgba(255,255,255,0.97);
+}
+
+.signalHead span,
+.metricTop span,
+.badge{
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.55px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(255,120,180,0.14);
+  border: 1px solid rgba(255,120,180,0.24);
+  color: rgba(255,255,255,0.9);
+}
+
+.signalSteps{
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.signalStep{
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.035);
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+
+.signalStep:hover{
+  transform: translateX(2px);
+  border-color: rgba(255,146,196,0.20);
+  background: rgba(255,255,255,0.05);
+}
+
+.signalStep strong{
+  display: block;
+  margin-bottom: 5px;
+  color: rgba(255,255,255,0.96);
+  font-size: 13px;
+}
+
+.signalStep p,
+.metricCard p,
+.noteBox p{
+  margin: 0;
+  color: var(--cal-muted);
+  opacity: 1;
+  line-height: 1.68;
+  font-size: 14px;
+}
+
+.signalDot{
+  width: 12px;
+  height: 12px;
+  margin-top: 5px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.30);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 6px rgba(255,255,255,0.02);
+}
+
+.signalStep.active{
+  border-color: rgba(255,183,216,0.24);
+  background: linear-gradient(180deg, rgba(255,183,216,0.07), rgba(255,255,255,0.035));
+  box-shadow: 0 0 0 1px rgba(255,183,216,0.05) inset;
+}
+
+.signalStep.active .signalDot{
+  background: #ffb7d8;
+  box-shadow:
+    0 0 0 6px rgba(255,183,216,0.10),
+    0 0 16px rgba(255,183,216,0.75);
+}
+
+.sectionTitle{
+  margin-top: 34px;
+  margin-bottom: 16px;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: rgba(255,255,255,0.98);
+  position: relative;
+  z-index: 1;
+}
+
+.runGrid,
+.summaryGrid,
+.kpiGrid,
+.metricGrid{
+  display: grid;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.runGrid{
+  grid-template-columns: 1fr;
+}
+
+.summaryGrid{
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.kpiGrid{
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.metricGrid{
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.runField{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.runField span{
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.05px;
+  color: var(--cal-muted-2);
+  font-weight: 800;
+}
+
+.runField input{
+  height: 54px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.05);
+  color: #eef4ff;
+  padding: 0 15px;
+  outline: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease, transform .18s ease;
+}
+
+.runField input:hover{
+  background: rgba(255,255,255,0.075);
+}
+
+.runField input:focus{
+  border-color: rgba(255,183,216,0.34);
+  background: rgba(255,255,255,0.08);
+  box-shadow:
+    0 0 0 4px rgba(255,183,216,0.08),
+    0 10px 24px rgba(255,183,216,0.08);
+  transform: translateY(-1px);
+}
+
+.runField input::placeholder{
+  color: rgba(235, 243, 255, 0.45);
+}
+
+.runActions{
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.runBtn{
+  border: none;
+  border-radius: 16px;
+  height: 52px;
+  padding: 0 22px;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  color: #07111f;
+  background: linear-gradient(135deg, rgba(255,130,180,1), rgba(255,190,220,1));
+  box-shadow:
+    0 16px 34px rgba(255,120,180,0.18),
+    0 0 0 1px rgba(255,255,255,0.05) inset;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.runBtn::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255,255,255,0.18), transparent 32%, transparent 70%, rgba(255,255,255,0.12));
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.runBtn:hover:not(:disabled){
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+  box-shadow:
+    0 22px 42px rgba(255,120,180,0.22),
+    0 0 34px rgba(255,183,216,0.10);
+}
+
+.runBtn:disabled{
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.errBox{
+  margin-top: 16px;
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: rgba(255, 80, 110, 0.12);
+  border: 1px solid rgba(255, 100, 130, 0.28);
+  color: #ffd7df;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}
+
+.row2{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.noteBox{
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.03);
+  border: 1px dashed rgba(255,255,255,0.14);
+  line-height: 1.7;
+  color: #dbe6ff;
+  position: relative;
+  z-index: 1;
+}
+
+.metricCard{
+  min-height: 170px;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+
+.metricCard:hover,
+.panel:hover,
+.summaryCard:hover,
+.kpiCard:hover,
+.calMiniCard:hover{
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,0.14);
+  box-shadow: 0 22px 60px rgba(0,0,0,0.30);
+}
+
+.metricTop span{
+  background: rgba(114,168,255,0.14);
+  border-color: rgba(114,168,255,0.24);
+}
+
+.metricCard p{
+  margin-top: 12px;
+}
+
+.kpiCard{
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kpiCard strong{
+  position: relative;
+  z-index: 1;
+  font-size: 26px;
+  font-weight: 900;
+  color: rgba(255,255,255,0.98);
+  line-height: 1.1;
+}
+
+.panel{
+  padding: 22px;
+}
+
+.binTable{
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.binRow{
+  display: grid;
+  grid-template-columns: 90px 1fr 120px;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.binLabel{
+  font-size: 13px;
+  color: #dbe6ff;
+  font-weight: 700;
+}
+
+.binBars{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.binItem{
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.binItem span{
+  font-size: 12px;
+  opacity: 0.78;
+  color: rgba(255,255,255,0.84);
+  font-weight: 700;
+}
+
+.binTrack{
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.26);
+}
+
+.binFill{
+  height: 100%;
+  border-radius: 999px;
+  box-shadow: 0 0 14px rgba(255,255,255,0.08);
+}
+
+.confFill{
+  background: linear-gradient(90deg, rgba(255,130,180,1), rgba(255,190,220,1));
+}
+
+.accFill{
+  background: linear-gradient(90deg, rgba(90,145,255,1), rgba(120,220,255,1));
+}
+
+.binMeta{
+  font-size: 12px;
+  color: #dbe6ff;
+  opacity: 0.88;
+  text-align: right;
+  line-height: 1.5;
+}
+
+.binEmpty{
+  color: rgba(230, 239, 255, 0.55);
+  font-size: 13px;
+}
+
+.classGrid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+svg text{
+  font-family: inherit;
+}
+
+@media (max-width: 1100px){
+  .calHero,
+  .row2,
+  .summaryGrid,
+  .kpiGrid,
+  .metricGrid{
+    grid-template-columns: 1fr;
+  }
+
+  .calMiniGrid{
+    grid-template-columns: 1fr;
+  }
+
+  .classGrid{
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px){
+  .summaryGrid{
+    grid-template-columns: 1fr;
+  }
+
+  .binRow{
+    grid-template-columns: 1fr;
+  }
+
+  .binMeta{
+    text-align: left;
+  }
+}
+
+@media (max-width: 700px){
+  .calRoot{
+    padding: 24px 18px 140px;
+  }
+
+  .calCard{
+    padding: 22px;
+    border-radius: 24px;
+  }
+
+  .calHero h1{
+    font-size: clamp(2rem, 9vw, 3rem);
+    max-width: 100%;
+    line-height: 1.03;
+  }
+
+  .panel,
+  .signalPanel,
+  .summaryCard,
+  .kpiCard,
+  .runBox,
+  .metricCard,
+  .calMiniCard{
+    border-radius: 18px;
+    padding: 16px;
+  }
+}
+
+@keyframes calSpinGlow{
+  from{ transform: rotate(0deg); }
+  to{ transform: rotate(360deg); }
+}
+.altBtn {
+  background: linear-gradient(90deg, rgba(120,210,255,1), rgba(180,220,255,1));
+  color: #07111f;
+}
+
