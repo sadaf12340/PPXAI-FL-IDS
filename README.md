@@ -57,6 +57,11 @@ Membership Inference Attacks are used to evaluate privacy leakage.
 ---
 
 # Dataset
+Dataset: CICIoT2023
+Download from: https://www.unb.ca/cic/datasets/iotdataset-2023.html
+Place the dataset in:
+
+backend/datasets/CICIOT23/
 
 This project uses the **CICIoT2023 dataset**, a large-scale IoT network intrusion detection dataset.
 
